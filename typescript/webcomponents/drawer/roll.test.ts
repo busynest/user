@@ -30,6 +30,7 @@ vi.mock('firebase/analytics', () => ({
 import { initialize } from '../../../base/firebase/authentication.js';
 import store from '../../../base/store.js';
 import { accEmail, accName, closeSign, openSign, userAuth } from '../../../base/redux/session.js';
+import { drawerStyle } from '../../../base/webcomponents/drawer/css/drawer.js';
 import '../../../base/webcomponents/drawer/drawer.js';
 
 type DrawerEl = HTMLElement & {
@@ -141,6 +142,24 @@ describe('drawer clip', () => {
     const leaveBox = leave.getBoundingClientRect();
     expect(leaveBox.bottom <= clipBox.top + 1 || clipBox.height <= 1).toBe(true);
 
+    drawer.remove();
+  });
+
+  it('does not pad .userDrawer for the status bar', async () => {
+    const cssText = drawerStyle.cssText;
+    const sheetRules = cssText.match(/\.userDrawer\s*\{[^}]*\}/g) ?? [];
+    expect(sheetRules.length).toBeGreaterThan(0);
+    for (const rule of sheetRules) {
+      expect(rule.includes('safe-area-inset-top')).toBe(false);
+    }
+    expect(cssText.includes('padding-top:            env(safe-area-inset-top)')).toBe(false);
+
+    const drawer = document.createElement('user-drawer') as DrawerEl;
+    document.body.append(drawer);
+    await drawer.updateComplete;
+    const sheet = drawer.shadowRoot!.querySelector('.userDrawer') as HTMLElement;
+    const pad = getComputedStyle(sheet).paddingTop;
+    expect(pad === '' || pad === '0px' || pad === '0').toBe(true);
     drawer.remove();
   });
 

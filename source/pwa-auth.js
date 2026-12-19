@@ -879,7 +879,6 @@ const t=globalThis,e=t.ShadowRoot&&(void 0===t.ShadyCSS||t.ShadyCSS.nativeShadow
     background-color:       var(--pwa_background, var(--pwa_drawer_background_color, #fff));
     color:                  var(--pwa_drawer_text_color, #1c2430);
     border-radius:          var(--pwa_drawer_border-radius, 0 0 18px 18px);
-    padding-top:            env(safe-area-inset-top);
   }
 
 `,ZD=i`
