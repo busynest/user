@@ -127,35 +127,19 @@
     "lit": "^3.3.0"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-decorators": "^7.29.17",
-    "@babel/preset-env": "^7.29.20",
-    "@lit-labs/rollup-plugin-minify-html-literals": "^0.1.1",
     "@rollup/plugin-alias": "^6.1.0",
-    "@rollup/plugin-babel": "^7.2.1",
     "@rollup/plugin-commonjs": "^29.1.2",
     "@rollup/plugin-node-resolve": "^16.1.0",
     "@rollup/plugin-replace": "^6.1.0",
     "@rollup/plugin-terser": "^1.1.0",
-    "@rollup/plugin-typescript": "^12.4.0",
     "@types/node": "^24.19.5",
     "@web/dev-server": "^1.0.2",
-    "@web/rollup-plugin-copy": "^1.0.1",
-    "babel-plugin-template-html-minifier": "^4.1.0",
     "firebase": "13.5.1",
     "lit": "3.3.3",
     "happy-dom": "^21.0.4",
-    "rollup": "^4.71.1",
-    "rollup-plugin-dts": "^6.5.1",
-    "rollup-plugin-html-literals": "^2.0.1",
-    "rollup-plugin-license": "^3.7.2",
-    "rollup-plugin-summary": "^3.0.1",
+    "rollup": "^5.0.4",
     "tslib": "^2.9.1",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
-  },
-  "overrides": {
-    "glob": "14.0.6",
-    "html-minifier-next": "9.1.4",
-    "css-what": "8.1.0"
   }
 }
