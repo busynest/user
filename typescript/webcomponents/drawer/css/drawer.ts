@@ -49,7 +49,6 @@ export const drawerStyle: CSSResult = css`
     background-color:       var(--pwa_background, var(--pwa_drawer_background_color, #fff));
     color:                  var(--pwa_drawer_text_color, #1c2430);
     border-radius:          var(--pwa_drawer_border-radius, 0 0 18px 18px);
-    padding-top:            env(safe-area-inset-top);
   }
 
 `;
