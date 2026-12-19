@@ -2,6 +2,13 @@ Change Log
 ==========
 All notable changes to pwa-auth.js will be documented in this file.
 
+# [3.8.7] - 2026-12-19
+
+## Changed
+- Runtime dependencies include `@reduxjs/toolkit` 2.16.0. The TypeScript build uses `tslib` 2.9.1.
+- The bundle uses Rollup 5, and the compiler is TypeScript 7. Firebase 13 is the development and CI Firebase version.
+- CI and publish run on Node 26. Unused Rollup plugins are removed, npm overrides are gone, and `npm audit` reports 0 vulnerabilities.
+
 # [3.8.6] - 2026-12-19
 
 ## Fixed
