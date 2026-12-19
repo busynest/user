@@ -2,6 +2,11 @@ Change Log
 ==========
 All notable changes to pwa-auth.js will be documented in this file.
 
+# [3.8.6] - 2026-12-19
+
+## Fixed
+- On iPhone PWAs, the drawer no longer shows a blank band above its header. The leftover status-bar top padding is removed.
+
 # [3.8.5] - 2026-11-21
 
 ## Fixed
