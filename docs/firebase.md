@@ -122,4 +122,4 @@ Enable Google in the Firebase console:
 npm run test:emulator  # Auth, Firestore, and Storage emulators, then the browser checks
 ```
 
-`npm run test:emulator` uses `firebase-tools` 14.24.0. Firestore and Storage need Java 21 or newer on `PATH`.
+`npm run test:emulator` uses `firebase-tools` 16.0.1. Firestore and Storage need Java 21 or newer on `PATH`.
