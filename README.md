@@ -131,8 +131,10 @@ Set these on the element. `--pwa_background` replaces the older background names
 | `--pwa_drawer_text_color` | Text | `#1c2430` |
 | `--pwa_label_text_color` | Labels | `#1c2430` |
 | `--pwa_header_color` | Settings title | `#1c2430` |
-| `--pwa_line_color` | Borders | `#e3daca` |
-| `--pwa_input_border_color` | Field border. Dark enough to see on white | `#8d8870` |
+| `--pwa_line_color` | Section dividers | `#e3daca` |
+| `--pwa_border_color` | Outlined control borders | `#8d8870` |
+| `--pwa_input_border_color` | Field border. Dark enough to see on white | `--pwa_border_color`, `#8d8870` |
+| `--pwa_radius` | Control corners | `6px` |
 | `--pwa_focus` | Focus outline | `#1c2430` |
 | `--pwa_nav_button_color` | Quiet text | `#4e5b6a` |
 | `--pwa_nav_highlight_color` | Selected tab text | `#1c2430` |
@@ -145,8 +147,8 @@ Set these on the element. `--pwa_background` replaces the older background names
 | `--pwa_close_background` | Drawer close button | white |
 | `--pwa_close_hover` | Drawer close, pointer over it | `#f2f2f2` |
 | `--pwa_close_active` | Drawer close, pressed | `#e7e2d6` |
-| `--pwa_close_border` | Drawer close border | `1px solid` the line color |
-| `--pwa_close_radius` | Drawer close corners | `10px` |
+| `--pwa_close_border` | Drawer close border | `1px solid` `--pwa_border_color` |
+| `--pwa_close_radius` | Drawer close corners | `--pwa_radius`, `6px` |
 | `--pwa_close_size` | Drawer close tap target | `44px` |
 | `--pwa_verified_color` | Verified check | the button green |
 | `--pwa_tap` | Shortest a control can be | `44px` |

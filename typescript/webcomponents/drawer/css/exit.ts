@@ -53,8 +53,8 @@ export const exitStyle: CSSResult = css`
     min-height:             var(--pwa_tap, 44px);
     margin:                 0;
     padding:                0;
-    border-radius:          var(--pwa_close_radius, 10px);
-    border:                 var(--pwa_close_border, 1px solid var(--pwa_line_color, #e3daca));
+    border-radius:          var(--pwa_close_radius, var(--pwa_radius, 6px));
+    border:                 var(--pwa_close_border, 1px solid var(--pwa_border_color, #8d8870));
     background:             var(--pwa_close_background, #fff);
     color:                  var(--pwa_close_mark, var(--pwa_drawer_text_color, #1c2430));
     cursor:                 pointer;

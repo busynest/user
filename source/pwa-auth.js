@@ -231,7 +231,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     height:               auto;
     line-height:          1.2;
     padding:              10px 18px;
-    border-radius:        10px;
+    border-radius:        var(--pwa_radius, 6px);
     border-style:         solid;
     border-width:         1px;
     color:                var(--pwa_action_text_color, #fff);
@@ -244,8 +244,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
   .saving{
     transition: background-color 0.3s;
     background-color:   #d7ebe0;
-    border:             1px solid var(--pwa_line_color, #e3daca);
-    border-radius:      4px;
+    border:             1px solid var(--pwa_border_color, #8d8870);
+    border-radius:      var(--pwa_radius, 6px);
     height:             50px;
     width:              100%;
     margin:             auto;
@@ -264,8 +264,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     min-height:           var(--pwa_tap, 44px);
     margin:               0 0 8px;
     padding:              10px 18px;
-    border-radius:        10px;
-    border:               1px solid #747775;
+    border-radius:        var(--pwa_radius, 6px);
+    border:               1px solid var(--pwa_google_border_color, var(--pwa_border_color, #8d8870));
     background:           #fff;
     color:                #1f1f1f;
     font:                 inherit;
@@ -304,8 +304,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     color:              white;
     padding:            14px 20px;
     margin:             8px 0;
-    border:             none;
-    border-radius:      4px;
+    border:             1px solid var(--pwa_action_border_color, #214f34);
+    border-radius:      var(--pwa_radius, 6px);
     cursor:             pointer;
   }
 
@@ -369,8 +369,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     padding:                  8px 14px;
     color:                    var(--pwa_drawer_text_color, #1c2430);
     background-color:         var(--pwa_input_background_color, var(--pwa_background, #fff));
-    border:                   1px solid var(--pwa_input_border_color, #8d8870);
-    border-radius:            10px;
+    border:                   1px solid var(--pwa_input_border_color, var(--pwa_border_color, #8d8870));
+    border-radius:            var(--pwa_radius, 6px);
     font-size:                1rem;
   }
 
@@ -639,8 +639,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     padding:              14px 0 16px;
     color:                var(--pwa_label_text_color, #1c2430);
     background:           var(--pwa_nav_on_background, #f2f2f2);
-    border:               1px solid var(--pwa_line_color, #e3daca);
-    border-radius:        10px;
+    border:               1px solid var(--pwa_border_color, #8d8870);
+    border-radius:        var(--pwa_radius, 6px);
   }
 
   .notice p {
@@ -932,8 +932,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     min-height:             var(--pwa_tap, 44px);
     margin:                 0;
     padding:                0;
-    border-radius:          var(--pwa_close_radius, 10px);
-    border:                 var(--pwa_close_border, 1px solid var(--pwa_line_color, #e3daca));
+    border-radius:          var(--pwa_close_radius, var(--pwa_radius, 6px));
+    border:                 var(--pwa_close_border, 1px solid var(--pwa_border_color, #8d8870));
     background:             var(--pwa_close_background, #fff);
     color:                  var(--pwa_close_mark, var(--pwa_drawer_text_color, #1c2430));
     cursor:                 pointer;
@@ -977,8 +977,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     min-width:      0;
     padding:        12px 16px;
     margin:         12px auto;
-    border:         1px solid var(--pwa_line_color, #e3daca);
-    border-radius:  10px;
+    border:         1px solid var(--pwa_border_color, #8d8870);
+    border-radius:  var(--pwa_radius, 6px);
     color:          var(--pwa_drawer_text_color, #1c2430);
     background:     transparent;
     text-align:     center;
@@ -1000,8 +1000,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     min-width:      0;
     padding:        12px 16px;
     margin:         8px auto 16px;
-    border:         1px solid var(--pwa_line_color, #e3daca);
-    border-radius:  10px;
+    border:         1px solid var(--pwa_border_color, #8d8870);
+    border-radius:  var(--pwa_radius, 6px);
     background:     transparent;
     color:          inherit;
     font:           inherit;
@@ -1066,8 +1066,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
           padding:              14px 0 16px;
           color:                var(--pwa_label_text_color, #1c2430);
           background:           var(--pwa_nav_on_background, #f2f2f2);
-          border:               1px solid var(--pwa_line_color, #e3daca);
-          border-radius:        10px;
+          border:               1px solid var(--pwa_border_color, #8d8870);
+          border-radius:        var(--pwa_radius, 6px);
         }
 
         .lead,
@@ -1248,8 +1248,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       padding:                  12px 16px;
       /* Required - same centered column as the form controls. */
       margin:                   12px auto;
-      border:                   1px solid var(--pwa_line_color, #e3daca);
-      border-radius:            10px;
+      border:                   1px solid var(--pwa_border_color, #8d8870);
+      border-radius:            var(--pwa_radius, 6px);
       box-sizing:               border-box;
       text-align:               center;
       cursor:                   pointer;

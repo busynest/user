@@ -29,7 +29,7 @@ export const buttonStyle: CSSResult = css`
     height:               auto;
     line-height:          1.2;
     padding:              10px 18px;
-    border-radius:        10px;
+    border-radius:        var(--pwa_radius, 6px);
     border-style:         solid;
     border-width:         1px;
     color:                var(--pwa_action_text_color, #fff);
@@ -42,8 +42,8 @@ export const buttonStyle: CSSResult = css`
   .saving{
     transition: background-color 0.3s;
     background-color:   #d7ebe0;
-    border:             1px solid var(--pwa_line_color, #e3daca);
-    border-radius:      4px;
+    border:             1px solid var(--pwa_border_color, #8d8870);
+    border-radius:      var(--pwa_radius, 6px);
     height:             50px;
     width:              100%;
     margin:             auto;
@@ -62,8 +62,8 @@ export const buttonStyle: CSSResult = css`
     min-height:           var(--pwa_tap, 44px);
     margin:               0 0 8px;
     padding:              10px 18px;
-    border-radius:        10px;
-    border:               1px solid #747775;
+    border-radius:        var(--pwa_radius, 6px);
+    border:               1px solid var(--pwa_google_border_color, var(--pwa_border_color, #8d8870));
     background:           #fff;
     color:                #1f1f1f;
     font:                 inherit;
@@ -102,8 +102,8 @@ export const buttonStyle: CSSResult = css`
     color:              white;
     padding:            14px 20px;
     margin:             8px 0;
-    border:             none;
-    border-radius:      4px;
+    border:             1px solid var(--pwa_action_border_color, #214f34);
+    border-radius:      var(--pwa_radius, 6px);
     cursor:             pointer;
   }
 

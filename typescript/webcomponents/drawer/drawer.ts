@@ -740,8 +740,8 @@ export class UserDrawer extends connect(store)(LitElement) {
       padding:                  12px 16px;
       /* Required - same centered column as the form controls. */
       margin:                   12px auto;
-      border:                   1px solid var(--pwa_line_color, #e3daca);
-      border-radius:            10px;
+      border:                   1px solid var(--pwa_border_color, #8d8870);
+      border-radius:            var(--pwa_radius, 6px);
       box-sizing:               border-box;
       text-align:               center;
       cursor:                   pointer;
