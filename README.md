@@ -160,7 +160,7 @@ Set these on the element. `--pwa_background` replaces the older background names
 | `--pwa_icon_diameter` | Signed-in button size | `44px` |
 | `--pwa_drawer_position` | Drawer placement. `sticky` or `fixed` if you need that | `relative` |
 | `--pwa_drawer_border` | Line under the drawer | `0` |
-| `--pwa_drawer_z-index` | Drawer stacking | `3` |
+| `--pwa_drawer_z-index` | Drawer stacking | `5` |
 | `--pwa_drawer_border-radius` | Drawer corners | `0 0 18px 18px` |
 
 ```css
@@ -170,7 +170,7 @@ user-drawer, user-login, user-settings, email-reset {
 }
 ```
 
-The drawer unrolls downward and its buttons ride the bottom edge. Nothing animates on page load. Less motion makes that instant. Signing out keeps the open menu until that roll finishes. Focus returns to the account button without scrolling the page. Put the tag between the header and the content. If that parent is a grid, give `user-drawer` that row. [The roll](docs/drawer-slide.md).
+The drawer unrolls downward and its buttons ride the bottom edge. Nothing animates on page load. Less motion makes that instant. Signing out keeps the open menu until that roll finishes. Focus returns to the account button without scrolling the page. Put the tag between the header and the content. If that parent is a grid, give `user-drawer` that row. `<user-drawer>` defaults to `z-index: 5` (configurable via `--pwa_drawer_z-index`), so a fixed header should use a higher `z-index`. [The roll](docs/drawer-slide.md).
 
 ## Accessibility
 

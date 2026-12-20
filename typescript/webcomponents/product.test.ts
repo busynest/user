@@ -344,14 +344,14 @@ describe('account product', () => {
     expect(window.alert).not.toHaveBeenCalled();
   });
 
-  it('shows the sign-up hint and rejects a short password without cutting it', async () => {
+  it('rejects a short sign-up password without cutting it', async () => {
     const el = document.createElement('form-signup') as HTMLElement & { updateComplete: Promise<unknown> };
     document.body.append(el);
     await el.updateComplete;
 
     const field = el.shadowRoot!.querySelector('input[name="new-password"]') as HTMLInputElement;
-    const hint = el.shadowRoot!.querySelector('.hint') as HTMLElement;
-    expect(hint.textContent).toBe(passwordHint);
+    expect(el.shadowRoot!.querySelector('.hint')).toBeNull();
+    expect(field.getAttribute('aria-describedby')).toBe(el.shadowRoot!.querySelector('[role="status"]')!.id);
     expect(field.getAttribute('minlength')).toBe('8');
     expect(field.getAttribute('maxlength')).toBe('128');
     expect(field.getAttribute('autocomplete')).toBe('new-password');

@@ -17,7 +17,7 @@ import { sendVerification } from '../../api/verify.js';
 import { pwaAuthError, pwaSignup } from '../../events/names.js';
 import { emitWindow, toAuthError, toPwaUser } from '../../events/emit.js';
 import { userMessage } from '../../firebase/message.js';
-import { newPasswordIssue, passwordHint, passwordMax, passwordMin } from '../../firebase/password.js';
+import { newPasswordIssue, passwordMax, passwordMin } from '../../firebase/password.js';
 import { buttonStyle } from './css/button.js';
 import { labelStyle } from './css/label.js';
 import { inputStyle } from './css/input.js';
@@ -122,7 +122,6 @@ let FormSignup = class FormSignup extends LitElement {
     render() {
         const emailId = `${this.source}-signup-email`;
         const passId = `${this.source}-signup-pass`;
-        const hintId = `${this.source || 'page'}-signup-password-hint`;
         const statusId = `${this.source || 'page'}-signup-status`;
         return html `
   
@@ -172,15 +171,13 @@ let FormSignup = class FormSignup extends LitElement {
                   minlength=    "${passwordMin}"
                   maxlength=    "${passwordMax}"
                   aria-invalid= "${this.tone === 'error' ? 'true' : 'false'}"
-                  aria-describedby="${hintId} ${statusId}"
+                  aria-describedby="${statusId}"
                   @input=       "${this.handlePassword}"
                   @change=      "${this.handlePassword}">
 
                 ${revealControl(this.showPassword, () => { this.showPassword = !this.showPassword; })}
 
               </span>
-
-            <p id="${hintId}" class="hint" part="hint">${passwordHint}</p>
 
           </li>
 
