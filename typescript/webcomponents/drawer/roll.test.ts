@@ -145,6 +145,14 @@ describe('drawer clip', () => {
     drawer.remove();
   });
 
+  it('stacks the open drawer with --pwa_drawer_z-index', () => {
+    const cssText = drawerStyle.cssText;
+    const hostRule = cssText.match(/:host\(\[drawer\]\),\s*:host\(\[sliding\]\)\s*\{[^}]*\}/);
+    expect(hostRule).toBeTruthy();
+    expect(hostRule![0]).toContain('z-index:                var(--pwa_drawer_z-index, 5)');
+    expect(hostRule![0].includes('z-index:                5;')).toBe(false);
+  });
+
   it('does not pad .userDrawer for the status bar', async () => {
     const cssText = drawerStyle.cssText;
     const sheetRules = cssText.match(/\.userDrawer\s*\{[^}]*\}/g) ?? [];

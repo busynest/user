@@ -847,7 +847,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
   :host([drawer]),
   :host([sliding]) {
     /* Required - the overlay beats the content that follows the tag. */
-    z-index:                5;
+    z-index:                var(--pwa_drawer_z-index, 5);
   }
 
   .drawer-face > .spec > .wrapper {
