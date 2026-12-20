@@ -23,7 +23,7 @@ export const drawerStyle: CSSResult = css`
   }
 
   .drawer-face > .spec > .wrapper {
-    margin: 20px 0 12px; /* Required - space under the header. Side gap is --pwa_inset on the form. */
+    margin: 6px 0 12px; /* Required - 6px plus .content 8px is 14px under the header. Side gap is --pwa_inset on the form. */
   }
 
   .userDrawer,

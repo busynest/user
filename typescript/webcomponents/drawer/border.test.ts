@@ -126,6 +126,13 @@ describe('drawer control borders', () => {
     const shell = rule(drawerStyle.cssText, '.userDrawer');
     expect(shell).toContain('border-radius:          var(--pwa_drawer_border-radius, 0 0 18px 18px)');
     expect(shell.includes(radius)).toBe(false);
+
+    const wrapper = rule(drawerStyle.cssText, '.drawer-face > .spec > .wrapper');
+    expect(wrapper).toContain('margin: 6px 0 12px');
+    expect(wrapper.includes('margin: 20px 0 12px')).toBe(false);
+
+    const content = rule(animation.cssText, '.content');
+    expect(content).toContain('padding:                                8px 0 0');
   });
 
   it('rounds settings tabs, the login card, and the signed-out icon with --pwa_radius', () => {
