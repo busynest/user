@@ -2,6 +2,13 @@ Change Log
 ==========
 All notable changes to pwa-auth.js will be documented in this file.
 
+# [3.8.8] - 2026-12-20
+
+## Changed
+- Signing out closes an open `<user-drawer>`. The account menu stays until that roll finishes. Reopening before the close finishes shows login or sign-up.
+- The sign-up form no longer shows the password hint. A short password is still rejected.
+- An open or sliding `<user-drawer>` uses `--pwa_drawer_z-index`, default `5`. A fixed header should use a higher `z-index`.
+
 # [3.8.7] - 2026-12-19
 
 ## Changed
