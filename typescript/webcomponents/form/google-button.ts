@@ -13,14 +13,16 @@ const googleMark = html`
 /** Required - Continue with Google. Hidden when the host sets hide-google. */
 export function googleButton(busy: boolean, onClick: () => void): TemplateResult {
   return html`
-    <button
-      type="button"
-      part="google"
-      class="google"
-      ?disabled="${busy}"
-      @click="${onClick}">
-      ${googleMark}
-      Continue with Google
-    </button>
+    <div class="google-band">
+      <button
+        type="button"
+        part="google"
+        class="google"
+        ?disabled="${busy}"
+        @click="${onClick}">
+        ${googleMark}
+        Continue with Google
+      </button>
+    </div>
   `;
 }

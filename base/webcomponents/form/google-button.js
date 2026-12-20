@@ -11,15 +11,17 @@ const googleMark = html `
 /** Required - Continue with Google. Hidden when the host sets hide-google. */
 export function googleButton(busy, onClick) {
     return html `
-    <button
-      type="button"
-      part="google"
-      class="google"
-      ?disabled="${busy}"
-      @click="${onClick}">
-      ${googleMark}
-      Continue with Google
-    </button>
+    <div class="google-band">
+      <button
+        type="button"
+        part="google"
+        class="google"
+        ?disabled="${busy}"
+        @click="${onClick}">
+        ${googleMark}
+        Continue with Google
+      </button>
+    </div>
   `;
 }
 //# sourceMappingURL=google-button.js.map

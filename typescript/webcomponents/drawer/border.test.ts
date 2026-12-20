@@ -123,6 +123,12 @@ describe('drawer control borders', () => {
     const toggle = rule(formToggleStyle.cssText, '.new');
     expect(toggle).toContain('border-top:         1px solid var(--pwa_line_color, #e3daca)');
 
+    const googleBand = rule(buttonStyle.cssText, '.google-band');
+    expect(googleBand).toContain('border-top:           1px solid var(--pwa_line_color, #e3daca)');
+    expect(googleBand).toContain('padding-top:          14px');
+    expect(googleBand).toContain('margin-top:           6px');
+    expect(googleBand).toContain('width:                100%');
+
     const shell = rule(drawerStyle.cssText, '.userDrawer');
     expect(shell).toContain('border-radius:          var(--pwa_drawer_border-radius, 0 0 18px 18px)');
     expect(shell.includes(radius)).toBe(false);

@@ -93,6 +93,8 @@ describe('Continue with Google button', () => {
     await signup.updateComplete;
     expect(login.shadowRoot!.querySelector('[part="google"]')!.textContent).toContain('Continue with Google');
     expect(signup.shadowRoot!.querySelector('[part="google"] svg')).toBeTruthy();
+    expect(login.shadowRoot!.querySelector('.google-band [part="google"]')).toBeTruthy();
+    expect(signup.shadowRoot!.querySelector('.google-band [part="google"]')).toBeTruthy();
 
     login.hideGoogle = true;
     signup.hideGoogle = true;
@@ -100,6 +102,8 @@ describe('Continue with Google button', () => {
     await signup.updateComplete;
     expect(login.shadowRoot!.querySelector('[part="google"]')).toBeNull();
     expect(signup.shadowRoot!.querySelector('[part="google"]')).toBeNull();
+    expect(login.shadowRoot!.querySelector('.google-band')).toBeNull();
+    expect(signup.shadowRoot!.querySelector('.google-band')).toBeNull();
   });
 
   it('writes the other-credential sentence and stays quiet when the popup closes', async () => {

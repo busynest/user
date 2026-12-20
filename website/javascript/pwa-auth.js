@@ -251,6 +251,16 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     margin:             auto;
   }
 
+  .google-band {
+    box-sizing:           border-box;
+    width:                100%;
+    max-width:            100%;
+    min-width:            0;
+    margin-top:           6px;
+    padding-top:          14px;
+    border-top:           1px solid var(--pwa_line_color, #e3daca);
+  }
+
   .google {
     display:              flex;
     align-items:          center;
@@ -522,15 +532,17 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
   </svg>
 `;function __(e,t){return G`
-    <button
-      type="button"
-      part="google"
-      class="google"
-      ?disabled="${e}"
-      @click="${t}">
-      ${b_}
-      Continue with Google
-    </button>
+    <div class="google-band">
+      <button
+        type="button"
+        part="google"
+        class="google"
+        ?disabled="${e}"
+        @click="${t}">
+        ${b_}
+        Continue with Google
+      </button>
+    </div>
   `}var D_=function(e,t,n,s){var r,i=arguments.length,o=i<3?t:null===s?s=Object.getOwnPropertyDescriptor(t,n):s;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)o=Reflect.decorate(e,t,n,s);else for(var a=e.length-1;a>=0;a--)(r=e[a])&&(o=(i<3?r(o):i>3?r(t,n,o):r(t,n))||o);return i>3&&o&&Object.defineProperty(t,n,o),o},v_=function(e,t){if("object"==typeof Reflect&&"function"==typeof Reflect.metadata)return Reflect.metadata(e,t)};let I_=class extends re{constructor(){super(),this.source="",this.hideGoogle=!1,this.email="",this.password="",this.status="",this.tone="",this.busy=!1,this.resetBusy=!1,this.showPassword=!1,this.signIn=async(e,t)=>{this.busy=!0,this.tone="",this.status="";try{const n=Fb((await Zo(_b,e,t)).user);n&&Pb(zb,{user:n})}catch(e){this.show(Mb(e))}finally{this.busy=!1}},this.forgot=async()=>{if(this.busy||this.resetBusy)return;this.readFields();const e=this.email.trim();if(e.length<4)this.show({code:"pwa/missing-email",message:"Enter an email address."});else if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){this.resetBusy=!0,this.tone="",this.status="";try{await Xo(_b,e),this.sent(e)}catch(t){"auth/user-not-found"===Mb(t).code?this.sent(e):this.show(Mb(t))}finally{this.resetBusy=!1}}else this.show({code:"pwa/invalid-email",message:"Enter a valid email address."})}}connectedCallback(){super.connectedCallback(),this.adoptRedirect()}updated(){this.adoptRedirect()}adoptRedirect(){if(!this.classList.contains("opened"))return;const e=Vb();e&&this.show(e)}static get styles(){return[On,f_,C_,p_,g_,m_,y_,i`
     
       :host {

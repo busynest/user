@@ -48,6 +48,16 @@ export const buttonStyle = css `
     margin:             auto;
   }
 
+  .google-band {
+    box-sizing:           border-box;
+    width:                100%;
+    max-width:            100%;
+    min-width:            0;
+    margin-top:           6px;
+    padding-top:          14px;
+    border-top:           1px solid var(--pwa_line_color, #e3daca);
+  }
+
   .google {
     display:              flex;
     align-items:          center;
