@@ -30,7 +30,7 @@ export const navigation = css`
     font-size:        0.85rem;
     min-height:       var(--pwa_tap, 44px); /* Required - minimum tap target */
     height:           auto;
-    border-radius:    6px 6px 0 0;
+    border-radius:    var(--pwa_radius, 6px) var(--pwa_radius, 6px) 0 0;
     background-color: transparent;
 
   }

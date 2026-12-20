@@ -37,6 +37,10 @@ import { lineStyle } from '../../../base/webcomponents/drawer/css/paragraph.js';
 import { drawerStyle } from '../../../base/webcomponents/drawer/css/drawer.js';
 import { UserDrawer } from '../../../base/webcomponents/drawer/drawer.js';
 import { EmailVerify } from '../../../base/webcomponents/settings/input/verify.js';
+import { animation } from '../../../base/webcomponents/css/animation.js';
+import { navigation } from '../../../base/webcomponents/settings/css/navigation.js';
+import { iconStyles } from '../../../base/webcomponents/icon/css/icon.js';
+import { UserIcon } from '../../../base/webcomponents/icon/icon.js';
 
 const radius = 'var(--pwa_radius, 6px)';
 const controlBorder = '1px solid var(--pwa_border_color, #8d8870)';
@@ -54,6 +58,10 @@ function drawerCss(): string {
 
 function verifyCss(): string {
   return EmailVerify.styles.map((style) => style.cssText).join('\n');
+}
+
+function iconCss(): string {
+  return UserIcon.styles.map((style) => style.cssText).join('\n');
 }
 
 describe('drawer control borders', () => {
@@ -118,6 +126,33 @@ describe('drawer control borders', () => {
     const shell = rule(drawerStyle.cssText, '.userDrawer');
     expect(shell).toContain('border-radius:          var(--pwa_drawer_border-radius, 0 0 18px 18px)');
     expect(shell.includes(radius)).toBe(false);
+  });
+
+  it('rounds settings tabs, the login card, and the signed-out icon with --pwa_radius', () => {
+    const tab = rule(navigation.cssText, 'nav > ul > li > button');
+    expect(tab).toContain(`border-radius:    ${radius} ${radius} 0 0`);
+
+    const wrapper = rule(animation.cssText, '.wrapper');
+    expect(wrapper).toContain(`border-radius:                          ${radius}`);
+    expect(wrapper.includes('border-radius:                          8px')).toBe(false);
+
+    const inner = rule(animation.cssText, '.inner');
+    expect(inner).toContain(`border-radius:                          0 0 ${radius} ${radius}`);
+    expect(inner.includes('14px')).toBe(false);
+
+    const drawerInner = rule(animation.cssText, ':host(user-drawer) .inner');
+    expect(drawerInner).toContain('border-radius:                          0');
+
+    const login = iconStyles.cssText.match(/(?:^|\n)\s*\.login\s*\{[^}]*\}/);
+    expect(login).toBeTruthy();
+    expect(login![0]).toContain(`border-radius:            var(--pwa_icon_radius, ${radius})`);
+
+    const avatar = iconStyles.cssText.match(/(?:^|\n)\s*\.icon\s*\{[^}]*\}/);
+    expect(avatar).toBeTruthy();
+    expect(avatar![0]).toContain('border-radius:            50%');
+
+    expect(iconCss()).toContain(`:host { border-radius: var(--pwa_icon_radius, ${radius}); }`);
+    expect(iconCss().includes('border-radius: 10px')).toBe(false);
   });
 
 });

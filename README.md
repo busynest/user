@@ -157,7 +157,7 @@ Set these on the element. `--pwa_background` replaces the older background names
 | `--pwa_icon_border` | Icon button border | `0` |
 | `--pwa_icon_height` | Signed-out button height | `44px` |
 | `--pwa_icon_padding` | Signed-out button padding | `0 18px` |
-| `--pwa_icon_radius` | Signed-out button corners | `10px` |
+| `--pwa_icon_radius` | Signed-out button corners | `--pwa_radius`, `6px` |
 | `--pwa_icon_font` | Signed-out button font | `"Avenir Next", "Segoe UI", system-ui, sans-serif` |
 | `--pwa_icon_diameter` | Signed-in button size | `44px` |
 | `--pwa_drawer_position` | Drawer placement. `sticky` or `fixed` if you need that | `relative` |

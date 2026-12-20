@@ -13,7 +13,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
 
 .wrapper {
     display:                                grid;
-    border-radius:                          8px;
+    border-radius:                          var(--pwa_radius, 6px);
     /* margin:                                 16px; */
     /* overflow:                               hidden;*/
 }
@@ -24,7 +24,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     grid-template-areas:                    'pages';
     overflow:                               hidden; /* Required - clip the slide under the header */
     border-bottom:                          1px solid var(--pwa_line_color, #e3daca);
-    border-radius:                          0 0 14px 14px;
+    border-radius:                          0 0 var(--pwa_radius, 6px) var(--pwa_radius, 6px);
     scrollbar-width:                        thin;
     z-index:                                1;
 }
@@ -1386,7 +1386,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     font-size:        0.85rem;
     min-height:       var(--pwa_tap, 44px); /* Required - minimum tap target */
     height:           auto;
-    border-radius:    6px 6px 0 0;
+    border-radius:    var(--pwa_radius, 6px) var(--pwa_radius, 6px) 0 0;
     background-color: transparent;
 
   }
@@ -2087,7 +2087,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
 
   .login {
     width:                    auto;
-    border-radius:            var(--pwa_icon_radius, 10px);
+    border-radius:            var(--pwa_icon_radius, var(--pwa_radius, 6px));
     height:                   var(--pwa_icon_height, 44px);
     padding:                  var(--pwa_icon_padding, 0 18px);
     font-family:              var(--pwa_icon_font, "Avenir Next", "Segoe UI", system-ui, sans-serif);
@@ -2116,7 +2116,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     letter-spacing:           0.04em;
   }
   
-`;var uI=function(e,t,n,s){var r,i=arguments.length,o=i<3?t:null===s?s=Object.getOwnPropertyDescriptor(t,n):s;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)o=Reflect.decorate(e,t,n,s);else for(var a=e.length-1;a>=0;a--)(r=e[a])&&(o=(i<3?r(o):i>3?r(t,n,o):r(t,n))||o);return i>3&&o&&Object.defineProperty(t,n,o),o},hI=function(e,t){if("object"==typeof Reflect&&"function"==typeof Reflect.metadata)return Reflect.metadata(e,t)};let dI=class extends(me(bn)(re)){constructor(){super(),this.subscribe=!1,this.empty="",this._user=!1,this._open=!1,this._photoURL="",this._name="",this._email=""}connectedCallback(){fv(this),super.connectedCallback()}firstUpdated(){this.shadowRoot.querySelector(".toggles").addEventListener("click",()=>{bn.dispatch(pn())})}stateChanged(e){this._user=e.session.login,this._open=e.session.drawer,this._photoURL=e.session.photoURL,this._name=e.session.name,this._email=e.session.email}updated(){const e=this.shadowRoot?.querySelector("button"),t=document.querySelector("user-drawer");if(!(e&&t instanceof HTMLElement&&t.id))return;e.setAttribute("aria-controls",t.id);"ariaControlsElements"in e&&(e.ariaControlsElements=[t])}static get styles(){return[BI,i`:host { border-radius: 10px; }`]}render(){return G`
+`;var uI=function(e,t,n,s){var r,i=arguments.length,o=i<3?t:null===s?s=Object.getOwnPropertyDescriptor(t,n):s;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)o=Reflect.decorate(e,t,n,s);else for(var a=e.length-1;a>=0;a--)(r=e[a])&&(o=(i<3?r(o):i>3?r(t,n,o):r(t,n))||o);return i>3&&o&&Object.defineProperty(t,n,o),o},hI=function(e,t){if("object"==typeof Reflect&&"function"==typeof Reflect.metadata)return Reflect.metadata(e,t)};let dI=class extends(me(bn)(re)){constructor(){super(),this.subscribe=!1,this.empty="",this._user=!1,this._open=!1,this._photoURL="",this._name="",this._email=""}connectedCallback(){fv(this),super.connectedCallback()}firstUpdated(){this.shadowRoot.querySelector(".toggles").addEventListener("click",()=>{bn.dispatch(pn())})}stateChanged(e){this._user=e.session.login,this._open=e.session.drawer,this._photoURL=e.session.photoURL,this._name=e.session.name,this._email=e.session.email}updated(){const e=this.shadowRoot?.querySelector("button"),t=document.querySelector("user-drawer");if(!(e&&t instanceof HTMLElement&&t.id))return;e.setAttribute("aria-controls",t.id);"ariaControlsElements"in e&&(e.ariaControlsElements=[t])}static get styles(){return[BI,i`:host { border-radius: var(--pwa_icon_radius, var(--pwa_radius, 6px)); }`]}render(){return G`
 
       <!-- two classes: icon / login -->
       <button

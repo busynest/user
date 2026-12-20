@@ -43,7 +43,7 @@ export const iconStyles = css`
 
   .login {
     width:                    auto;
-    border-radius:            var(--pwa_icon_radius, 10px);
+    border-radius:            var(--pwa_icon_radius, var(--pwa_radius, 6px));
     height:                   var(--pwa_icon_height, 44px);
     padding:                  var(--pwa_icon_padding, 0 18px);
     font-family:              var(--pwa_icon_font, "Avenir Next", "Segoe UI", system-ui, sans-serif);
