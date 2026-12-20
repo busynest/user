@@ -2,6 +2,13 @@ Change Log
 ==========
 All notable changes to pwa-auth.js will be documented in this file.
 
+# [3.8.9] - 2026-12-20
+
+## Changed
+- Drawer fields, Close, Google, and the other outlined controls share `--pwa_radius`, default `6px`, and `--pwa_border_color`, default `#8d8870`.
+- Settings tabs, the standalone login card, and the signed-out icon use `--pwa_radius`.
+- The gap under the drawer header is `14px`. Continue with Google sits under the same divider line as the form switch links.
+
 # [3.8.8] - 2026-12-20
 
 ## Changed
