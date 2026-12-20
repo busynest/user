@@ -63,12 +63,17 @@ onReady(() => {
         // Account Log out
         else {
             // console.log('logged out');
+            // Required - the first null is not a sign-out. Close only after a signed-in session ends.
+            const signedOut = store.getState().session.login === true;
             // Login Indicator
             store.dispatch(userAuth(false));
             store.dispatch(accName(''));
             store.dispatch(accEmail(''));
             store.dispatch(accImage(''));
             store.dispatch(accVerified(false));
+            // Required - an open drawer rolls shut on sign-out, including logOut() and another tab.
+            if (signedOut && store.getState().session.drawer)
+                store.dispatch(closeSign());
         }
     });
 });

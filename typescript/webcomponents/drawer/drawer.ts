@@ -148,6 +148,8 @@ export class UserDrawer extends connect(store)(LitElement) {
     this.user         = state.session.login;          // Logged in-out State
     this.signup       = state.session.registerOne;    // Sign-up State
     this.paintAccount(wasSigned, wasOpen);
+    // Required - reopening during a logout close drops the held account menu.
+    if (open && !wasOpen && this.holdSheet && this.user !== true) this.releaseSheet();
 
     // Required - UI event from this element. Skip the closed state on first read.
     const changed = this.sawOpen ? open !== this.wasOpen : open;
