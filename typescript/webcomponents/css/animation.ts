@@ -15,7 +15,7 @@ export const animation : CSSResult = css`
 
 .wrapper {
     display:                                grid;
-    border-radius:                          8px;
+    border-radius:                          var(--pwa_radius, 6px);
     /* margin:                                 16px; */
     /* overflow:                               hidden;*/
 }
@@ -26,7 +26,7 @@ export const animation : CSSResult = css`
     grid-template-areas:                    'pages';
     overflow:                               hidden; /* Required - clip the slide under the header */
     border-bottom:                          1px solid var(--pwa_line_color, #e3daca);
-    border-radius:                          0 0 14px 14px;
+    border-radius:                          0 0 var(--pwa_radius, 6px) var(--pwa_radius, 6px);
     scrollbar-width:                        thin;
     z-index:                                1;
 }

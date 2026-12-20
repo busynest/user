@@ -13,7 +13,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
 
 .wrapper {
     display:                                grid;
-    border-radius:                          8px;
+    border-radius:                          var(--pwa_radius, 6px);
     /* margin:                                 16px; */
     /* overflow:                               hidden;*/
 }
@@ -24,7 +24,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     grid-template-areas:                    'pages';
     overflow:                               hidden; /* Required - clip the slide under the header */
     border-bottom:                          1px solid var(--pwa_line_color, #e3daca);
-    border-radius:                          0 0 14px 14px;
+    border-radius:                          0 0 var(--pwa_radius, 6px) var(--pwa_radius, 6px);
     scrollbar-width:                        thin;
     z-index:                                1;
 }
@@ -231,7 +231,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     height:               auto;
     line-height:          1.2;
     padding:              10px 18px;
-    border-radius:        10px;
+    border-radius:        var(--pwa_radius, 6px);
     border-style:         solid;
     border-width:         1px;
     color:                var(--pwa_action_text_color, #fff);
@@ -244,11 +244,21 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
   .saving{
     transition: background-color 0.3s;
     background-color:   #d7ebe0;
-    border:             1px solid var(--pwa_line_color, #e3daca);
-    border-radius:      4px;
+    border:             1px solid var(--pwa_border_color, #8d8870);
+    border-radius:      var(--pwa_radius, 6px);
     height:             50px;
     width:              100%;
     margin:             auto;
+  }
+
+  .google-band {
+    box-sizing:           border-box;
+    width:                100%;
+    max-width:            100%;
+    min-width:            0;
+    margin-top:           6px;
+    padding-top:          14px;
+    border-top:           1px solid var(--pwa_line_color, #e3daca);
   }
 
   .google {
@@ -264,8 +274,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     min-height:           var(--pwa_tap, 44px);
     margin:               0 0 8px;
     padding:              10px 18px;
-    border-radius:        10px;
-    border:               1px solid #747775;
+    border-radius:        var(--pwa_radius, 6px);
+    border:               1px solid var(--pwa_google_border_color, var(--pwa_border_color, #8d8870));
     background:           #fff;
     color:                #1f1f1f;
     font:                 inherit;
@@ -304,8 +314,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     color:              white;
     padding:            14px 20px;
     margin:             8px 0;
-    border:             none;
-    border-radius:      4px;
+    border:             1px solid var(--pwa_action_border_color, #214f34);
+    border-radius:      var(--pwa_radius, 6px);
     cursor:             pointer;
   }
 
@@ -369,8 +379,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     padding:                  8px 14px;
     color:                    var(--pwa_drawer_text_color, #1c2430);
     background-color:         var(--pwa_input_background_color, var(--pwa_background, #fff));
-    border:                   1px solid var(--pwa_input_border_color, #8d8870);
-    border-radius:            10px;
+    border:                   1px solid var(--pwa_input_border_color, var(--pwa_border_color, #8d8870));
+    border-radius:            var(--pwa_radius, 6px);
     font-size:                1rem;
   }
 
@@ -522,15 +532,17 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
   </svg>
 `;function __(e,t){return G`
-    <button
-      type="button"
-      part="google"
-      class="google"
-      ?disabled="${e}"
-      @click="${t}">
-      ${b_}
-      Continue with Google
-    </button>
+    <div class="google-band">
+      <button
+        type="button"
+        part="google"
+        class="google"
+        ?disabled="${e}"
+        @click="${t}">
+        ${b_}
+        Continue with Google
+      </button>
+    </div>
   `}var D_=function(e,t,n,s){var r,i=arguments.length,o=i<3?t:null===s?s=Object.getOwnPropertyDescriptor(t,n):s;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)o=Reflect.decorate(e,t,n,s);else for(var a=e.length-1;a>=0;a--)(r=e[a])&&(o=(i<3?r(o):i>3?r(t,n,o):r(t,n))||o);return i>3&&o&&Object.defineProperty(t,n,o),o},v_=function(e,t){if("object"==typeof Reflect&&"function"==typeof Reflect.metadata)return Reflect.metadata(e,t)};let I_=class extends re{constructor(){super(),this.source="",this.hideGoogle=!1,this.email="",this.password="",this.status="",this.tone="",this.busy=!1,this.resetBusy=!1,this.showPassword=!1,this.signIn=async(e,t)=>{this.busy=!0,this.tone="",this.status="";try{const n=Fb((await Zo(_b,e,t)).user);n&&Pb(zb,{user:n})}catch(e){this.show(Mb(e))}finally{this.busy=!1}},this.forgot=async()=>{if(this.busy||this.resetBusy)return;this.readFields();const e=this.email.trim();if(e.length<4)this.show({code:"pwa/missing-email",message:"Enter an email address."});else if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){this.resetBusy=!0,this.tone="",this.status="";try{await Xo(_b,e),this.sent(e)}catch(t){"auth/user-not-found"===Mb(t).code?this.sent(e):this.show(Mb(t))}finally{this.resetBusy=!1}}else this.show({code:"pwa/invalid-email",message:"Enter a valid email address."})}}connectedCallback(){super.connectedCallback(),this.adoptRedirect()}updated(){this.adoptRedirect()}adoptRedirect(){if(!this.classList.contains("opened"))return;const e=Vb();e&&this.show(e)}static get styles(){return[On,f_,C_,p_,g_,m_,y_,i`
     
       :host {
@@ -639,8 +651,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     padding:              14px 0 16px;
     color:                var(--pwa_label_text_color, #1c2430);
     background:           var(--pwa_nav_on_background, #f2f2f2);
-    border:               1px solid var(--pwa_line_color, #e3daca);
-    border-radius:        10px;
+    border:               1px solid var(--pwa_border_color, #8d8870);
+    border-radius:        var(--pwa_radius, 6px);
   }
 
   .notice p {
@@ -851,7 +863,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
   }
 
   .drawer-face > .spec > .wrapper {
-    margin: 20px 0 12px; /* Required - space under the header. Side gap is --pwa_inset on the form. */
+    margin: 6px 0 12px; /* Required - 6px plus .content 8px is 14px under the header. Side gap is --pwa_inset on the form. */
   }
 
   .userDrawer,
@@ -932,8 +944,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     min-height:             var(--pwa_tap, 44px);
     margin:                 0;
     padding:                0;
-    border-radius:          var(--pwa_close_radius, 10px);
-    border:                 var(--pwa_close_border, 1px solid var(--pwa_line_color, #e3daca));
+    border-radius:          var(--pwa_close_radius, var(--pwa_radius, 6px));
+    border:                 var(--pwa_close_border, 1px solid var(--pwa_border_color, #8d8870));
     background:             var(--pwa_close_background, #fff);
     color:                  var(--pwa_close_mark, var(--pwa_drawer_text_color, #1c2430));
     cursor:                 pointer;
@@ -977,8 +989,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     min-width:      0;
     padding:        12px 16px;
     margin:         12px auto;
-    border:         1px solid var(--pwa_line_color, #e3daca);
-    border-radius:  10px;
+    border:         1px solid var(--pwa_border_color, #8d8870);
+    border-radius:  var(--pwa_radius, 6px);
     color:          var(--pwa_drawer_text_color, #1c2430);
     background:     transparent;
     text-align:     center;
@@ -1000,8 +1012,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     min-width:      0;
     padding:        12px 16px;
     margin:         8px auto 16px;
-    border:         1px solid var(--pwa_line_color, #e3daca);
-    border-radius:  10px;
+    border:         1px solid var(--pwa_border_color, #8d8870);
+    border-radius:  var(--pwa_radius, 6px);
     background:     transparent;
     color:          inherit;
     font:           inherit;
@@ -1066,8 +1078,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
           padding:              14px 0 16px;
           color:                var(--pwa_label_text_color, #1c2430);
           background:           var(--pwa_nav_on_background, #f2f2f2);
-          border:               1px solid var(--pwa_line_color, #e3daca);
-          border-radius:        10px;
+          border:               1px solid var(--pwa_border_color, #8d8870);
+          border-radius:        var(--pwa_radius, 6px);
         }
 
         .lead,
@@ -1248,8 +1260,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       padding:                  12px 16px;
       /* Required - same centered column as the form controls. */
       margin:                   12px auto;
-      border:                   1px solid var(--pwa_line_color, #e3daca);
-      border-radius:            10px;
+      border:                   1px solid var(--pwa_border_color, #8d8870);
+      border-radius:            var(--pwa_radius, 6px);
       box-sizing:               border-box;
       text-align:               center;
       cursor:                   pointer;
@@ -1386,7 +1398,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     font-size:        0.85rem;
     min-height:       var(--pwa_tap, 44px); /* Required - minimum tap target */
     height:           auto;
-    border-radius:    6px 6px 0 0;
+    border-radius:    var(--pwa_radius, 6px) var(--pwa_radius, 6px) 0 0;
     background-color: transparent;
 
   }
@@ -2087,7 +2099,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
 
   .login {
     width:                    auto;
-    border-radius:            var(--pwa_icon_radius, 10px);
+    border-radius:            var(--pwa_icon_radius, var(--pwa_radius, 6px));
     height:                   var(--pwa_icon_height, 44px);
     padding:                  var(--pwa_icon_padding, 0 18px);
     font-family:              var(--pwa_icon_font, "Avenir Next", "Segoe UI", system-ui, sans-serif);
@@ -2116,7 +2128,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
     letter-spacing:           0.04em;
   }
   
-`;var uI=function(e,t,n,s){var r,i=arguments.length,o=i<3?t:null===s?s=Object.getOwnPropertyDescriptor(t,n):s;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)o=Reflect.decorate(e,t,n,s);else for(var a=e.length-1;a>=0;a--)(r=e[a])&&(o=(i<3?r(o):i>3?r(t,n,o):r(t,n))||o);return i>3&&o&&Object.defineProperty(t,n,o),o},hI=function(e,t){if("object"==typeof Reflect&&"function"==typeof Reflect.metadata)return Reflect.metadata(e,t)};let dI=class extends(me(bn)(re)){constructor(){super(),this.subscribe=!1,this.empty="",this._user=!1,this._open=!1,this._photoURL="",this._name="",this._email=""}connectedCallback(){fv(this),super.connectedCallback()}firstUpdated(){this.shadowRoot.querySelector(".toggles").addEventListener("click",()=>{bn.dispatch(pn())})}stateChanged(e){this._user=e.session.login,this._open=e.session.drawer,this._photoURL=e.session.photoURL,this._name=e.session.name,this._email=e.session.email}updated(){const e=this.shadowRoot?.querySelector("button"),t=document.querySelector("user-drawer");if(!(e&&t instanceof HTMLElement&&t.id))return;e.setAttribute("aria-controls",t.id);"ariaControlsElements"in e&&(e.ariaControlsElements=[t])}static get styles(){return[BI,i`:host { border-radius: 10px; }`]}render(){return G`
+`;var uI=function(e,t,n,s){var r,i=arguments.length,o=i<3?t:null===s?s=Object.getOwnPropertyDescriptor(t,n):s;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)o=Reflect.decorate(e,t,n,s);else for(var a=e.length-1;a>=0;a--)(r=e[a])&&(o=(i<3?r(o):i>3?r(t,n,o):r(t,n))||o);return i>3&&o&&Object.defineProperty(t,n,o),o},hI=function(e,t){if("object"==typeof Reflect&&"function"==typeof Reflect.metadata)return Reflect.metadata(e,t)};let dI=class extends(me(bn)(re)){constructor(){super(),this.subscribe=!1,this.empty="",this._user=!1,this._open=!1,this._photoURL="",this._name="",this._email=""}connectedCallback(){fv(this),super.connectedCallback()}firstUpdated(){this.shadowRoot.querySelector(".toggles").addEventListener("click",()=>{bn.dispatch(pn())})}stateChanged(e){this._user=e.session.login,this._open=e.session.drawer,this._photoURL=e.session.photoURL,this._name=e.session.name,this._email=e.session.email}updated(){const e=this.shadowRoot?.querySelector("button"),t=document.querySelector("user-drawer");if(!(e&&t instanceof HTMLElement&&t.id))return;e.setAttribute("aria-controls",t.id);"ariaControlsElements"in e&&(e.ariaControlsElements=[t])}static get styles(){return[BI,i`:host { border-radius: var(--pwa_icon_radius, var(--pwa_radius, 6px)); }`]}render(){return G`
 
       <!-- two classes: icon / login -->
       <button

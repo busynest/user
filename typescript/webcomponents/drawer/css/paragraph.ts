@@ -13,8 +13,8 @@ export const lineStyle: CSSResult = css`
     min-width:      0;
     padding:        12px 16px;
     margin:         12px auto;
-    border:         1px solid var(--pwa_line_color, #e3daca);
-    border-radius:  10px;
+    border:         1px solid var(--pwa_border_color, #8d8870);
+    border-radius:  var(--pwa_radius, 6px);
     color:          var(--pwa_drawer_text_color, #1c2430);
     background:     transparent;
     text-align:     center;
@@ -36,8 +36,8 @@ export const lineStyle: CSSResult = css`
     min-width:      0;
     padding:        12px 16px;
     margin:         8px auto 16px;
-    border:         1px solid var(--pwa_line_color, #e3daca);
-    border-radius:  10px;
+    border:         1px solid var(--pwa_border_color, #8d8870);
+    border-radius:  var(--pwa_radius, 6px);
     background:     transparent;
     color:          inherit;
     font:           inherit;

@@ -64,8 +64,8 @@ export class EmailVerify extends connect(store)(LitElement) {
           padding:              14px 0 16px;
           color:                var(--pwa_label_text_color, #1c2430);
           background:           var(--pwa_nav_on_background, #f2f2f2);
-          border:               1px solid var(--pwa_line_color, #e3daca);
-          border-radius:        10px;
+          border:               1px solid var(--pwa_border_color, #8d8870);
+          border-radius:        var(--pwa_radius, 6px);
         }
 
         .lead,

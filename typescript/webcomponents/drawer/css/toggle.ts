@@ -4,7 +4,7 @@ export const toggleStyle: CSSResult = css`
   /*
   .new {
     padding:            12px;
-    border-radius:      4px;
+    border-radius:      var(--pwa_radius, 6px);
     appearance:         none;
     background-color:   transparent;
     border:             0px;

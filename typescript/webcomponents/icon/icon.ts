@@ -54,7 +54,7 @@ export class UserIcon extends connect(store)(LitElement) {
     if ('ariaControlsElements' in control) control.ariaControlsElements = [drawer];
   }  
 
-  static get styles():CSSResultArray { return [ iconStyles, css`:host { border-radius: 10px; }` ] }
+  static get styles():CSSResultArray { return [ iconStyles, css`:host { border-radius: var(--pwa_icon_radius, var(--pwa_radius, 6px)); }` ] }
   
   protected render() {
     return html`
