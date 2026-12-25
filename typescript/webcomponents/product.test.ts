@@ -248,7 +248,8 @@ describe('account product', () => {
     const beforeSlot = drawer.shadowRoot!.querySelector('slot[name="before"]') as HTMLSlotElement;
     const defaultSlot = drawer.shadowRoot!.querySelector('slot:not([name])') as HTMLSlotElement;
     expect(beforeSlot.assignedNodes()).toHaveLength(0);
-    expect(beforeSlot.textContent).toContain('slotted - before');
+    expect(beforeSlot.textContent?.trim()).toBe('');
+    expect(beforeSlot.querySelector('a')).toBeNull();
     expect(defaultSlot.assignedNodes()).toHaveLength(0);
     expect(defaultSlot.textContent).toContain('slotted - default');
 

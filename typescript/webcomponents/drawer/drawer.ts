@@ -840,8 +840,8 @@ export class UserDrawer extends connect(store)(LitElement) {
         class="spec setLog"
         ?on="${ this.sheetSigned === true }">
 
-          <!-- Required - Jack's markers. A host link replaces the fallback. -->
-          <slot name="before"><a href="/settings">slotted - before</a></slot>
+          <!-- Required - empty unless the host puts a link in slot="before". -->
+          <slot name="before"></slot>
 
           ${this.settingsControl()}
 
