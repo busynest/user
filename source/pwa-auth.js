@@ -1351,7 +1351,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
 
           ${this.settingsControl()}
 
-          <slot><a href="/settings">slotted - default</a></slot>
+          <slot></slot>
 
           ${this.sheetSigned&&this.notice&&!this.verified?G`
             <p class="notice" part="notice" role="status" aria-live="polite">Check your inbox for the verification email. You can still sign in.</p>

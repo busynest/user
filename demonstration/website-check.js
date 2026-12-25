@@ -77,8 +77,8 @@ window.__criticalPromise = (async () => {
     await sleep(1500);
     const before = drawer.shadowRoot.querySelector('slot[name="before"]');
     const fallback = drawer.shadowRoot.querySelector('slot:not([name])');
-    if (!before.textContent.includes('slotted - before')) throw new Error('before marker');
-    if (!fallback.textContent.includes('slotted - default')) throw new Error('default marker');
+    if (before.textContent.trim() || before.querySelector('a')) throw new Error('before slot is not empty');
+    if (fallback.textContent.trim() || fallback.querySelector('a')) throw new Error('default slot is not empty');
     if (drawer.getAttribute('url') !== '#account') throw new Error('settings url ' + drawer.getAttribute('url'));
     const path = location.pathname;
     drawer.shadowRoot.querySelector('[part="settings"]').click();
