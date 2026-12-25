@@ -871,12 +871,12 @@ let UserDrawer = class UserDrawer extends connect(store)(LitElement) {
         class="spec setLog"
         ?on="${this.sheetSigned === true}">
 
-          <!-- Required - Jack's markers. A host link replaces the fallback. -->
-          <slot name="before"><a href="/settings">slotted - before</a></slot>
+          <!-- Required - empty unless the host puts a link in slot="before". -->
+          <slot name="before"></slot>
 
           ${this.settingsControl()}
 
-          <slot><a href="/settings">slotted - default</a></slot>
+          <slot></slot>
 
           ${this.sheetSigned && this.notice && !this.verified ? html `
             <p class="notice" part="notice" role="status" aria-live="polite">Check your inbox for the verification email. You can still sign in.</p>

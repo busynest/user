@@ -248,9 +248,11 @@ describe('account product', () => {
     const beforeSlot = drawer.shadowRoot!.querySelector('slot[name="before"]') as HTMLSlotElement;
     const defaultSlot = drawer.shadowRoot!.querySelector('slot:not([name])') as HTMLSlotElement;
     expect(beforeSlot.assignedNodes()).toHaveLength(0);
-    expect(beforeSlot.textContent).toContain('slotted - before');
+    expect(beforeSlot.textContent?.trim()).toBe('');
+    expect(beforeSlot.querySelector('a')).toBeNull();
     expect(defaultSlot.assignedNodes()).toHaveLength(0);
-    expect(defaultSlot.textContent).toContain('slotted - default');
+    expect(defaultSlot.textContent?.trim()).toBe('');
+    expect(defaultSlot.querySelector('a')).toBeNull();
 
     button.click();
     expect(heard.at(-1)!.detail).toEqual({ url: '' });
@@ -263,7 +265,7 @@ describe('account product', () => {
     expect(link.getAttribute('href')).toBe('/account');
   });
 
-  it('replaces the slot markers, keeps them in the tab order, and closes unless prevented', async () => {
+  it('shows host slot links, keeps them in the tab order, and closes unless prevented', async () => {
     store.dispatch(userAuth(true));
     const drawer = document.createElement('user-drawer') as HTMLElement & { updateComplete: Promise<unknown> };
     const account = document.createElement('a');

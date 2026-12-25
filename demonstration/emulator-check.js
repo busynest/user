@@ -99,9 +99,9 @@ window.__criticalPromise = (async () => {
       if (beforeSlot.assignedNodes().length !== 0 || defaultSlot.assignedNodes().length !== 0) {
         throw new Error('emulator passed links into the slots');
       }
-      if (!beforeSlot.textContent.includes('slotted - before')) throw new Error(beforeSlot.textContent);
-      if (!defaultSlot.textContent.includes('slotted - default')) throw new Error(defaultSlot.textContent);
-      record('signed-out shell', true, 'fallback markers, no host links');
+      if (beforeSlot.textContent.trim() || beforeSlot.querySelector('a')) throw new Error(beforeSlot.textContent);
+      if (defaultSlot.textContent.trim() || defaultSlot.querySelector('a')) throw new Error(defaultSlot.textContent);
+      record('signed-out shell', true, 'empty slots, no host links');
     } catch (error) {
       record('signed-out shell', false, error.message);
     }
@@ -336,11 +336,11 @@ window.__criticalPromise = (async () => {
       await sleep(1600);
       const beforeSlot = drawer.shadowRoot.querySelector('slot[name="before"]');
       const defaultSlot = drawer.shadowRoot.querySelector('slot:not([name])');
-      if (beforeSlot.assignedNodes().length !== 0 || !beforeSlot.textContent.includes('slotted - before')) {
-        throw new Error('before fallback missing');
+      if (beforeSlot.assignedNodes().length !== 0 || beforeSlot.textContent.trim() || beforeSlot.querySelector('a')) {
+        throw new Error('before slot is not empty');
       }
-      if (defaultSlot.assignedNodes().length !== 0 || !defaultSlot.textContent.includes('slotted - default')) {
-        throw new Error('default fallback missing');
+      if (defaultSlot.assignedNodes().length !== 0 || defaultSlot.textContent.trim() || defaultSlot.querySelector('a')) {
+        throw new Error('default slot is not empty');
       }
       await pause('slot-fallback');
       await pause('drawer-open');

@@ -1346,12 +1346,12 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
         class="spec setLog"
         ?on="${!0===this.sheetSigned}">
 
-          <!-- Required - Jack's markers. A host link replaces the fallback. -->
-          <slot name="before"><a href="/settings">slotted - before</a></slot>
+          <!-- Required - empty unless the host puts a link in slot="before". -->
+          <slot name="before"></slot>
 
           ${this.settingsControl()}
 
-          <slot><a href="/settings">slotted - default</a></slot>
+          <slot></slot>
 
           ${this.sheetSigned&&this.notice&&!this.verified?G`
             <p class="notice" part="notice" role="status" aria-live="polite">Check your inbox for the verification email. You can still sign in.</p>
