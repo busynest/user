@@ -2,6 +2,11 @@ Change Log
 ==========
 All notable changes to pwa-auth.js will be documented in this file.
 
+# [3.8.10] - 2026-12-25
+
+## Changed
+- An empty `slot="before"` or default `<slot>` in `<user-drawer>` no longer shows a fallback link. Settings stays first, then Log out, unless the host puts links in those slots.
+
 # [3.8.9] - 2026-12-20
 
 ## Changed
