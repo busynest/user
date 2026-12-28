@@ -492,12 +492,16 @@ describe('email verification', () => {
     expect(menu.querySelector('.notice')).toBeNull();
     expect(menu.textContent).not.toContain('ada@example.com');
     expect(menu.textContent).not.toContain('Check your inbox');
-    expect(header.querySelector('[part="verified"]')).toBeNull();
+    const unverifiedMark = header.querySelector('user-verified') as VerifyEl;
+    expect(unverifiedMark).toBeTruthy();
+    await unverifiedMark.updateComplete;
+    expect(unverifiedMark.shadowRoot!.querySelector('[part="verified"]')).toBeNull();
     expect(drawer.shadowRoot!.textContent).not.toContain('Not verified');
 
     firebase.emit(firebase.make('ada@example.com', true));
     await drawer.updateComplete;
-    const mark = header.querySelector('[part="verified"]') as HTMLElement;
+    await unverifiedMark.updateComplete;
+    const mark = unverifiedMark.shadowRoot!.querySelector('[part="verified"]') as HTMLElement;
     expect(mark.getAttribute('aria-label')).toBe('Email verified');
     expect(menu.querySelector('email-verify')).toBeNull();
     expect(menu.textContent).not.toContain('ada@example.com');

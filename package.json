@@ -27,6 +27,7 @@
     "auth",
     "firebase",
     "user-icon",
+    "user-verified",
     "user-drawer",
     "user-login",
     "user-settings",
@@ -63,6 +64,11 @@
       "import": "./base/export/icon.js",
       "default": "./base/export/icon.js"
     },
+    "./verified": {
+      "types": "./base/export/verified.d.ts",
+      "import": "./base/export/verified.js",
+      "default": "./base/export/verified.js"
+    },
     "./reset": {
       "types": "./base/export/reset.d.ts",
       "import": "./base/export/reset.js",
@@ -80,6 +86,7 @@
     "./base/export/login.js",
     "./base/export/settings.js",
     "./base/export/icon.js",
+    "./base/export/verified.js",
     "./base/export/reset.js",
     "./base/webcomponents/**/*.js",
     "./source/pwa-auth.js"
@@ -102,6 +109,7 @@
       "login": ["./base/export/login.d.ts"],
       "settings": ["./base/export/settings.d.ts"],
       "icon": ["./base/export/icon.d.ts"],
+      "verified": ["./base/export/verified.d.ts"],
       "reset": ["./base/export/reset.d.ts"],
       "production": ["./base/export/pwa-auth.d.ts"]
     }

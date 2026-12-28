@@ -2,7 +2,7 @@
 
 Turnkey Firebase sign-in UI. Drop in the tags. [Demo](https://pwa-authentic.firebaseapp.com).
 
-Five tags. They share one sign-in. MIT.
+Six tags. They share one sign-in. MIT.
 
 ## Install
 
@@ -16,13 +16,14 @@ npm install pwa-auth
 import 'pwa-auth';
 ```
 
-That turns on all five tags. One tag at a time:
+That turns on all six tags. One tag at a time:
 
 ```javascript
 import 'pwa-auth/icon';
 import 'pwa-auth/drawer';
 import 'pwa-auth/login';
 import 'pwa-auth/settings';
+import 'pwa-auth/verified';
 import 'pwa-auth/reset';
 ```
 
@@ -36,11 +37,12 @@ A page with no build step. Lit and Firebase are already in this file.
 
 | Import | What you get |
 | --- | --- |
-| `pwa-auth` | All five tags, and the functions below |
+| `pwa-auth` | All six tags, and the functions below |
 | `pwa-auth/icon` | `<user-icon>` only. Class `UserIcon` |
 | `pwa-auth/drawer` | `<user-drawer>` only. Class `UserDrawer` |
 | `pwa-auth/login` | `<user-login>` only. Class `UserLogin` |
 | `pwa-auth/settings` | `<user-settings>` only. Class `UserSettings` |
+| `pwa-auth/verified` | `<user-verified>` only. Class `UserVerified` |
 | `pwa-auth/reset` | `<email-reset>` only. Class `EmailReset` |
 | `pwa-auth/production` | The single file. Same functions as `pwa-auth` |
 
@@ -55,6 +57,7 @@ Works in current Chrome, Edge, Firefox, and Safari. The fields fit any layout, f
   <p slot="content">Signed in.</p>
 </user-login>
 <user-settings></user-settings>
+<user-verified></user-verified>
 <email-reset active></email-reset>
 ```
 
@@ -64,6 +67,7 @@ Works in current Chrome, Edge, Firefox, and Safari. The fields fit any layout, f
 | `user-drawer` | `subscribe` starts on sign-up. `hide-google` removes Continue with Google. `url` is the Settings link; leave it off to stay on this page. `firebase-config` as above. Put the tag where it should open. It unrolls down from that spot and does not push the page | `drawer` while open. `sliding` while it moves | `before`, and the default slot, for your own links |
 | `user-login` | `subscribe` and `hide-google`, same as the drawer. `firebase-config` as above | | `content` replaces the form after sign-in |
 | `user-settings` | `empty` is the picture when the account has none. `firebase-config` as above. Signed out, one line and no fields. Tabs are Photo, Profile, Password, and Delete. Photo is first. Profile is the name, then the email, then verification | | |
+| `user-verified` | `firebase-config` as above. The check shows only when the visitor is signed in and the email is verified. Signed out or unverified, it renders nothing | | |
 | `email-reset` | `active`, or the form stays blank. Then it emails a reset link for the address in the field | | |
 
 ## Events
