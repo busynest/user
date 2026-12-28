@@ -20,8 +20,6 @@ declare const EmailVerify_base: (new (...args: any[]) => {
     readonly isConnected: boolean;
 }) & typeof LitElement;
 export declare class EmailVerify extends EmailVerify_base {
-    /** @attr icon */
-    icon: boolean;
     private login;
     private verified;
     private email;
@@ -36,11 +34,8 @@ export declare class EmailVerify extends EmailVerify_base {
     static get styles(): CSSResultArray;
     private lead;
     private buttonLabel;
-    private iconLabel;
     protected render(): import("lit-html").TemplateResult<1>;
-    private statusRegion;
     private resend;
-    private send;
     private showSent;
     private showFirebase;
     private focusStatus;

@@ -25,9 +25,7 @@ import { pwaDrawerToggleName, pwaSettings } from '../../events/names.js';
 import { emitElement } from '../../events/emit.js';
 import { deepActive, focusable } from './keys.js';
 import { accountTitle } from '../form/letters.js';
-import { noticeStyle } from '../form/css/notice.js';
-import { onVerificationNotice, verificationNotice } from '../form/notice.js';
-import '../settings/input/verify.js';
+import { verifiedMark, verifiedStyle } from '../form/verified.js';
 
 import '../form/login.js';
 import '../form/signup.js';
@@ -55,7 +53,6 @@ export class UserDrawer extends connect(store)(LitElement) {
   @state() private name         = "";     // String Username
   @state() private email        = "";
   @state() private verified     = false;
-  @state() private notice       = "";
   @state() private user         = false;  // True user is logged-in, false, user is logged-out, state
   /** What the sheet paints. Stays on the account menu until a logout close reaches 0. */
   @state() private sheetSigned  = false;
@@ -107,7 +104,6 @@ export class UserDrawer extends connect(store)(LitElement) {
   private wasOpen = false;
   private sawOpen = false;
   private returnFocus: HTMLElement | null = null;
-  private stopNotice: (() => void) | null = null;
   private heldHeight: number | null = null;
   private columnWidth = 0;
   private columnObserver: ResizeObserver | null = null;
@@ -120,15 +116,11 @@ export class UserDrawer extends connect(store)(LitElement) {
     super.connectedCallback();
     this.addEventListener('keydown', this.onKey);
     this.addEventListener('click', this.onLightClick);
-    this.notice = verificationNotice();
-    this.stopNotice = onVerificationNotice(() => { this.notice = verificationNotice(); });
   }
 
   override disconnectedCallback(): void {
     this.removeEventListener('keydown', this.onKey);
     this.removeEventListener('click', this.onLightClick);
-    this.stopNotice?.();
-    this.stopNotice = null;
     this.columnObserver?.disconnect();
     this.columnObserver = null;
     super.disconnectedCallback();
@@ -671,7 +663,7 @@ export class UserDrawer extends connect(store)(LitElement) {
     lineStyle,
     listStyle,
     tapStyle,
-    noticeStyle,
+    verifiedStyle,
     css`
     /* Required - this drawer's roll only. The clip hangs from the tag and grows down. */
     .drawer-clip {
@@ -707,22 +699,7 @@ export class UserDrawer extends connect(store)(LitElement) {
       align-items:            center;
       justify-content:        center;
       gap:                    8px;
-      flex-wrap:              nowrap;
-      min-width:              0;
-    }
-
-    .who {
-      display:                inline-flex;
-      align-items:            center;
-      justify-content:        center;
-      gap:                    8px;
       flex-wrap:              wrap;
-      min-width:              0;
-      overflow-wrap:          anywhere;
-    }
-
-    .exit > h2 email-verify {
-      flex:                   0 0 auto;
     }
 
     .close:focus-visible,
@@ -802,7 +779,7 @@ export class UserDrawer extends connect(store)(LitElement) {
         <div></div>
         <h2 id="pwa-drawer-title" part="title">
           <span class="who">${ this.sheetSigned === false ? this.signup === this.subscribe ? `Login` : `Subscribe` : accountTitle(this.name, this.email) }</span>
-          ${this.sheetSigned ? html`<email-verify icon exportparts="verified, unverified, submit: verify-submit, status: verify-status"></email-verify>` : ''}
+          ${this.sheetSigned && this.verified ? verifiedMark : ''}
         </h2>
         <button class="close" part="close" type="button" aria-label="Close">${close}</button>
       </div>
@@ -859,10 +836,6 @@ export class UserDrawer extends connect(store)(LitElement) {
           ${this.settingsControl()}
 
           <slot></slot>
-
-          ${this.sheetSigned && this.notice && !this.verified ? html`
-            <p class="notice" part="notice" role="status" aria-live="polite">Check your inbox for the verification email. You can still sign in.</p>
-          ` : ''}
 
           <button class="leave" part="logout" type="button" aria-label="Log out">Log out</button>
           

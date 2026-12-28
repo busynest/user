@@ -33,5 +33,14 @@ export const verifiedStyle = css `
     line-height:             1.3;
   }
 
+  .who {
+    display:                 inline-flex;
+    align-items:             center;
+    justify-content:         center;
+    gap:                     8px;
+    flex-wrap:               wrap;
+    min-width:               0;
+  }
+
 `;
 //# sourceMappingURL=verified.js.map

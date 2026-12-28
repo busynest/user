@@ -469,50 +469,14 @@ describe('email verification', () => {
     expect(firebase.sendEmailVerification).toHaveBeenCalledTimes(2);
   });
 
-  it('shows the verify icon in the drawer header, then the check', async () => {
-    firebase.emit(firebase.make('ada@example.com', false));
-    const drawer = document.createElement('user-drawer') as VerifyEl;
-    document.body.append(drawer);
-    await drawer.updateComplete;
-
-    const header = drawer.shadowRoot!.querySelector('h2') as HTMLElement;
-    const nested = header.querySelector('email-verify') as VerifyEl;
-    expect(nested).toBeTruthy();
-    expect(nested.hasAttribute('icon')).toBe(true);
-    await nested.updateComplete;
-
-    const menu = drawer.shadowRoot!.querySelector('.setLog') as HTMLElement;
-    expect(menu.querySelector('email-verify')).toBeNull();
-    expect(menu.textContent).not.toContain('ada@example.com');
-    expect(drawer.shadowRoot!.textContent).not.toContain('Not verified');
-    expect(nested.shadowRoot!.textContent).not.toContain('ada@example.com');
-    expect(nested.shadowRoot!.querySelector('.notice')).toBeNull();
-
-    const icon = nested.shadowRoot!.querySelector('button') as HTMLButtonElement;
-    expect(icon.getAttribute('aria-label')).toBe('Email not verified — resend verification email');
-    expect(icon.getAttribute('title')).toBe('Email not verified — resend verification email');
-    expect(icon.getAttribute('part')).toContain('unverified');
-    expect(nested.shadowRoot!.querySelector('[part="verified"]')).toBeNull();
-    expect(status(nested).getAttribute('aria-live')).toBe('polite');
-    expect(status(nested).getAttribute('role')).toBe('status');
-
-    firebase.emit(firebase.make('ada@example.com', true));
-    await drawer.updateComplete;
-    await nested.updateComplete;
-    const mark = nested.shadowRoot!.querySelector('[part="verified"]') as HTMLElement;
-    expect(mark.getAttribute('aria-label')).toBe('Email verified');
-    expect(nested.shadowRoot!.querySelector('button')).toBeNull();
-    expect(nested.shadowRoot!.textContent).not.toContain('ada@example.com');
-  });
-
-  it('keeps the full resend card on Settings and the compact icon resend in the header', async () => {
+  it('keeps verification on Settings and shows only the drawer header check', async () => {
     firebase.emit(firebase.make('ada@example.com', false));
     const settings = document.createElement('user-settings') as VerifyEl;
     document.body.append(settings);
     await settings.updateComplete;
     const notice = settings.shadowRoot!.querySelector('email-verify') as VerifyEl;
+    expect(notice).toBeTruthy();
     await notice.updateComplete;
-    expect(notice.hasAttribute('icon')).toBe(false);
     expect(notice.shadowRoot!.textContent).toContain('Not verified');
     expect(notice.shadowRoot!.textContent).toContain('ada@example.com is not verified yet. You can still sign in.');
     expect(button(notice).textContent).toContain('Resend verification email');
@@ -520,18 +484,23 @@ describe('email verification', () => {
     const drawer = document.createElement('user-drawer') as VerifyEl;
     document.body.append(drawer);
     await drawer.updateComplete;
-    const nested = drawer.shadowRoot!.querySelector('h2 email-verify') as VerifyEl;
-    await nested.updateComplete;
-    const sent = heard(pwaVerificationSent);
-    nested.shadowRoot!.querySelector('button')!.click();
-    await flush(nested);
 
-    expect(firebase.sendEmailVerification).toHaveBeenCalledOnce();
-    expect(sent.seen[0].detail).toEqual({ email: 'ada@example.com' });
-    expect(status(nested).textContent).toBe(sentMessage);
-    expect(nested.shadowRoot!.querySelector('button')!.disabled).toBe(true);
-    expect(nested.shadowRoot!.querySelector('button')!.getAttribute('aria-label')).toContain('Send again in 45s');
-    sent.stop();
+    const header = drawer.shadowRoot!.querySelector('h2') as HTMLElement;
+    const menu = drawer.shadowRoot!.querySelector('.setLog') as HTMLElement;
+    expect(drawer.shadowRoot!.querySelector('email-verify')).toBeNull();
+    expect(menu.querySelector('email-verify')).toBeNull();
+    expect(menu.querySelector('.notice')).toBeNull();
+    expect(menu.textContent).not.toContain('ada@example.com');
+    expect(menu.textContent).not.toContain('Check your inbox');
+    expect(header.querySelector('[part="verified"]')).toBeNull();
+    expect(drawer.shadowRoot!.textContent).not.toContain('Not verified');
+
+    firebase.emit(firebase.make('ada@example.com', true));
+    await drawer.updateComplete;
+    const mark = header.querySelector('[part="verified"]') as HTMLElement;
+    expect(mark.getAttribute('aria-label')).toBe('Email verified');
+    expect(menu.querySelector('email-verify')).toBeNull();
+    expect(menu.textContent).not.toContain('ada@example.com');
   });
 
   it('reloads the user when the drawer opens and when the window focuses', async () => {
