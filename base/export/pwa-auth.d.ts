@@ -2,6 +2,7 @@ export { UserLogin } from '../webcomponents/login/page.js';
 export { UserDrawer } from '../webcomponents/drawer/drawer.js';
 export { UserSettings } from '../webcomponents/settings/settings.js';
 export { UserIcon } from '../webcomponents/icon/icon.js';
+export { UserVerified } from '../webcomponents/verified/verified.js';
 export { EmailReset } from '../webcomponents/form/forgot.js';
 export { firebaseConfig, application, db, storage, auth, user, initialize } from '../firebase/authentication.js';
 export type { InitializeOptions } from '../firebase/authentication.js';

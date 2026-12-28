@@ -25,7 +25,8 @@ import { pwaDrawerToggleName, pwaSettings } from '../../events/names.js';
 import { emitElement } from '../../events/emit.js';
 import { deepActive, focusable } from './keys.js';
 import { accountTitle } from '../form/letters.js';
-import { verifiedMark, verifiedStyle } from '../form/verified.js';
+import { verifiedStyle } from '../form/verified.js';
+import '../verified/verified.js';
 
 import '../form/login.js';
 import '../form/signup.js';
@@ -52,7 +53,6 @@ export class UserDrawer extends connect(store)(LitElement) {
   
   @state() private name         = "";     // String Username
   @state() private email        = "";
-  @state() private verified     = false;
   @state() private user         = false;  // True user is logged-in, false, user is logged-out, state
   /** What the sheet paints. Stays on the account menu until a logout close reaches 0. */
   @state() private sheetSigned  = false;
@@ -60,7 +60,6 @@ export class UserDrawer extends connect(store)(LitElement) {
   private openSheetPx = 0;
   private liveName = '';
   private liveEmail = '';
-  private liveVerified = false;
   @state() private signup       = false;  // True sign-up, false log-in, State
 
   /** True while the panel is open or still rolling shut. Drops on transitionend. */
@@ -132,7 +131,6 @@ export class UserDrawer extends connect(store)(LitElement) {
     const wasSigned   = this.user === true;
     this.liveName     = state.session.name;
     this.liveEmail    = state.session.email;
-    this.liveVerified = Boolean(state.session.verified);
     if (open) this.sliding = true;
     else if (this.reduced()) this.sliding = false;
     this.drawer       = open;
@@ -157,7 +155,6 @@ export class UserDrawer extends connect(store)(LitElement) {
       this.holdSheet = false;
       this.name = this.liveName;
       this.email = this.liveEmail;
-      this.verified = this.liveVerified;
       this.sheetSigned = true;
       return;
     }
@@ -172,7 +169,6 @@ export class UserDrawer extends connect(store)(LitElement) {
     if (this.holdSheet) return;
     this.name = this.liveName;
     this.email = this.liveEmail;
-    this.verified = this.liveVerified;
     this.sheetSigned = false;
   }
 
@@ -181,7 +177,6 @@ export class UserDrawer extends connect(store)(LitElement) {
     this.holdSheet = false;
     this.name = this.liveName;
     this.email = this.liveEmail;
-    this.verified = this.liveVerified;
     this.sheetSigned = this.user === true;
   }
 
@@ -779,7 +774,7 @@ export class UserDrawer extends connect(store)(LitElement) {
         <div></div>
         <h2 id="pwa-drawer-title" part="title">
           <span class="who">${ this.sheetSigned === false ? this.signup === this.subscribe ? `Login` : `Subscribe` : accountTitle(this.name, this.email) }</span>
-          ${this.sheetSigned && this.verified ? verifiedMark : ''}
+          ${this.sheetSigned ? html`<user-verified exportparts="verified"></user-verified>` : ''}
         </h2>
         <button class="close" part="close" type="button" aria-label="Close">${close}</button>
       </div>
