@@ -2,6 +2,12 @@ Change Log
 ==========
 All notable changes to pwa-auth.js will be documented in this file.
 
+# [3.8.11] - 2026-12-28
+
+## Changed
+- The signed-in `<user-drawer>` header shows a small checkmark when the email is verified. The menu no longer shows verification UI.
+- `README.md` documents Analytics (GA4): `measurementId`, the built-in `create_account` and `delete_account` events, and forwarding `pwa-*` events.
+
 # [3.8.10] - 2026-12-25
 
 ## Changed
