@@ -2,6 +2,15 @@ Change Log
 ==========
 All notable changes to pwa-auth.js will be documented in this file.
 
+# [3.8.12] - 2026-12-28
+
+## Added
+- Standalone `<user-verified>` drop-in checkmark. The signed-in `<user-drawer>` header uses it, and `README.md` documents the tag.
+
+## Changed
+- Runtime dependencies include `@reduxjs/toolkit` 2.17.0. The bundle uses Rollup 5.2.1.
+- The development server pins `koa` 3.3.1 for GHSA-hmmp-q352-cg4j. The lockfile is refreshed, and `npm audit` reports 0 vulnerabilities.
+
 # [3.8.11] - 2026-12-28
 
 ## Changed
