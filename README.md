@@ -214,6 +214,27 @@ Use one of these. Once Firebase is connected, another one leaves it as it is.
 
 On iPhone Safari, Google sign-in needs your own domain as `authDomain`. [Google sign-in on iPhone and Safari](docs/google-sign-in-safari.md).
 
+## Analytics (GA4)
+
+Include `measurementId` in the Firebase config you pass to `initialize`, `<user-drawer>`, or `FIREBASE_CONFIG`. `pwa-auth` starts Firebase Analytics when the browser supports it.
+
+| Event | When |
+| --- | --- |
+| `create_account` | Sign-up. Also `logAccount()` |
+| `delete_account` | Account deletion. Also `logAccountDelete()` |
+
+Mark `create_account` as a Key Event in GA4 (**Admin → Events**) to count sign-ups as conversions.
+
+Other `pwa-*` events stay on `window`. Forward them to GA4:
+
+```javascript
+for (const name of ['pwa-login', 'pwa-logout', 'pwa-email-verified']) {
+  window.addEventListener(name, () => gtag('event', name));
+}
+```
+
+`logEvent` from `firebase/analytics` does the same job.
+
 ## License
 
 MIT. See [license](license). Third-party notices are in [LICENSES.txt](LICENSES.txt).

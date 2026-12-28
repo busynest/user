@@ -177,9 +177,10 @@ window.__criticalPromise = (async () => {
         await sleep(1500);
       }
       if (drawer.shadowRoot.querySelector('[part="verified"]')) throw new Error('checkmark before the link');
-      if (!drawer.shadowRoot.textContent.includes('Not verified')) throw new Error('drawer missing Not verified');
-      const drawerMail = drawer.shadowRoot.querySelector('email-verify');
-      if (!drawerMail.shadowRoot.textContent.includes('Resend verification email')) throw new Error('drawer missing resend');
+      if (drawer.shadowRoot.querySelector('email-verify')) throw new Error('drawer still has email-verify');
+      if (drawer.shadowRoot.querySelector('.setLog .notice')) throw new Error('drawer menu still has a verification notice');
+      if (drawer.shadowRoot.querySelector('.setLog').textContent.includes(email)) throw new Error('drawer menu still shows the email');
+      if (drawer.shadowRoot.textContent.includes('Not verified')) throw new Error('drawer still shows Not verified');
       await pause('unverified-drawer');
       drawer.shadowRoot.querySelector('.close').click();
       await until('drawer shut', () => !drawer.hasAttribute('drawer'));
@@ -272,8 +273,9 @@ window.__criticalPromise = (async () => {
         await until('verified drawer', () => open.hasAttribute('drawer'));
         await sleep(1500);
       }
-      const drawerMark = open.shadowRoot.querySelector('[part="verified"]');
+      const drawerMark = open.shadowRoot.querySelector('h2 [part="verified"]');
       if (!drawerMark || drawerMark.getAttribute('aria-label') !== 'Email verified') throw new Error('drawer check missing');
+      if (open.shadowRoot.querySelector('email-verify')) throw new Error('verified drawer still has email-verify');
       await pause('verified-drawer');
       open.shadowRoot.querySelector('.close').click();
       await until('verified drawer shut', () => !open.hasAttribute('drawer'));

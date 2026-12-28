@@ -1,6 +1,5 @@
 import { CSSResultArray, LitElement, PropertyValues } from 'lit';
 import { AppState } from '../../store.js';
-import '../settings/input/verify.js';
 import '../form/login.js';
 import '../form/signup.js';
 declare const UserDrawer_base: (new (...args: any[]) => {
@@ -34,7 +33,6 @@ export declare class UserDrawer extends UserDrawer_base {
     private name;
     private email;
     private verified;
-    private notice;
     private user;
     /** What the sheet paints. Stays on the account menu until a logout close reaches 0. */
     private sheetSigned;
@@ -72,7 +70,6 @@ export declare class UserDrawer extends UserDrawer_base {
     private wasOpen;
     private sawOpen;
     private returnFocus;
-    private stopNotice;
     private heldHeight;
     private columnWidth;
     private columnObserver;

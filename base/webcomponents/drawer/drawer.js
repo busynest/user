@@ -28,10 +28,7 @@ import { pwaDrawerToggleName, pwaSettings } from '../../events/names.js';
 import { emitElement } from '../../events/emit.js';
 import { deepActive, focusable } from './keys.js';
 import { accountTitle } from '../form/letters.js';
-import { noticeStyle } from '../form/css/notice.js';
-import { onVerificationNotice, verificationNotice } from '../form/notice.js';
 import { verifiedMark, verifiedStyle } from '../form/verified.js';
-import '../settings/input/verify.js';
 import '../form/login.js';
 import '../form/signup.js';
 import { animation, drawerShell } from '../css/animation.js';
@@ -52,7 +49,6 @@ let UserDrawer = class UserDrawer extends connect(store)(LitElement) {
         this.name = ""; // String Username
         this.email = "";
         this.verified = false;
-        this.notice = "";
         this.user = false; // True user is logged-in, false, user is logged-out, state
         /** What the sheet paints. Stays on the account menu until a logout close reaches 0. */
         this.sheetSigned = false;
@@ -90,7 +86,6 @@ let UserDrawer = class UserDrawer extends connect(store)(LitElement) {
         this.wasOpen = false;
         this.sawOpen = false;
         this.returnFocus = null;
-        this.stopNotice = null;
         this.heldHeight = null;
         this.columnWidth = 0;
         this.columnObserver = null;
@@ -195,14 +190,10 @@ let UserDrawer = class UserDrawer extends connect(store)(LitElement) {
         super.connectedCallback();
         this.addEventListener('keydown', this.onKey);
         this.addEventListener('click', this.onLightClick);
-        this.notice = verificationNotice();
-        this.stopNotice = onVerificationNotice(() => { this.notice = verificationNotice(); });
     }
     disconnectedCallback() {
         this.removeEventListener('keydown', this.onKey);
         this.removeEventListener('click', this.onLightClick);
-        this.stopNotice?.();
-        this.stopNotice = null;
         this.columnObserver?.disconnect();
         this.columnObserver = null;
         super.disconnectedCallback();
@@ -702,7 +693,6 @@ let UserDrawer = class UserDrawer extends connect(store)(LitElement) {
             lineStyle,
             listStyle,
             tapStyle,
-            noticeStyle,
             verifiedStyle,
             css `
     /* Required - this drawer's roll only. The clip hangs from the tag and grows down. */
@@ -820,7 +810,7 @@ let UserDrawer = class UserDrawer extends connect(store)(LitElement) {
         <div></div>
         <h2 id="pwa-drawer-title" part="title">
           <span class="who">${this.sheetSigned === false ? this.signup === this.subscribe ? `Login` : `Subscribe` : accountTitle(this.name, this.email)}</span>
-          ${this.sheetSigned ? this.verified ? verifiedMark : html `<span class="unverified" part="unverified">Not verified</span>` : ''}
+          ${this.sheetSigned && this.verified ? verifiedMark : ''}
         </h2>
         <button class="close" part="close" type="button" aria-label="Close">${close}</button>
       </div>
@@ -878,12 +868,6 @@ let UserDrawer = class UserDrawer extends connect(store)(LitElement) {
 
           <slot></slot>
 
-          ${this.sheetSigned && this.notice && !this.verified ? html `
-            <p class="notice" part="notice" role="status" aria-live="polite">Check your inbox for the verification email. You can still sign in.</p>
-          ` : ''}
-
-          ${this.sheetSigned ? html `<email-verify exportparts="notice: verify-notice, status: verify-status, submit: verify-submit, verified: email-verified, unverified"></email-verify>` : ''}
-
           <button class="leave" part="logout" type="button" aria-label="Log out">Log out</button>
           
       </div>
@@ -935,10 +919,6 @@ __decorate([
     state(),
     __metadata("design:type", Object)
 ], UserDrawer.prototype, "verified", void 0);
-__decorate([
-    state(),
-    __metadata("design:type", Object)
-], UserDrawer.prototype, "notice", void 0);
 __decorate([
     state(),
     __metadata("design:type", Object)
