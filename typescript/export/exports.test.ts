@@ -11,16 +11,18 @@ const entries = {
   './login': 'base/export/login.js',
   './settings': 'base/export/settings.js',
   './icon': 'base/export/icon.js',
+  './verified': 'base/export/verified.js',
   './reset': 'base/export/reset.js'
 } as const;
 
 /* Other components' modules. A subpath must not evaluate these. */
 const foreign: Record<keyof typeof entries, string[]> = {
   './drawer': ['webcomponents/login/page.js', 'webcomponents/settings/settings.js', 'webcomponents/icon/icon.js', 'webcomponents/form/forgot.js'],
-  './login': ['webcomponents/drawer/drawer.js', 'webcomponents/settings/settings.js', 'webcomponents/icon/icon.js', 'webcomponents/form/forgot.js'],
-  './settings': ['webcomponents/drawer/drawer.js', 'webcomponents/login/page.js', 'webcomponents/icon/icon.js', 'webcomponents/form/forgot.js', 'webcomponents/css/animation.js'],
-  './icon': ['webcomponents/drawer/drawer.js', 'webcomponents/login/page.js', 'webcomponents/settings/settings.js', 'webcomponents/form/forgot.js', 'webcomponents/css/animation.js'],
-  './reset': ['webcomponents/drawer/drawer.js', 'webcomponents/login/page.js', 'webcomponents/settings/settings.js', 'webcomponents/icon/icon.js', 'webcomponents/css/animation.js']
+  './login': ['webcomponents/drawer/drawer.js', 'webcomponents/settings/settings.js', 'webcomponents/icon/icon.js', 'webcomponents/form/forgot.js', 'webcomponents/verified/verified.js'],
+  './settings': ['webcomponents/drawer/drawer.js', 'webcomponents/login/page.js', 'webcomponents/icon/icon.js', 'webcomponents/form/forgot.js', 'webcomponents/css/animation.js', 'webcomponents/verified/verified.js'],
+  './icon': ['webcomponents/drawer/drawer.js', 'webcomponents/login/page.js', 'webcomponents/settings/settings.js', 'webcomponents/form/forgot.js', 'webcomponents/css/animation.js', 'webcomponents/verified/verified.js'],
+  './verified': ['webcomponents/drawer/drawer.js', 'webcomponents/login/page.js', 'webcomponents/settings/settings.js', 'webcomponents/icon/icon.js', 'webcomponents/form/forgot.js', 'webcomponents/css/animation.js'],
+  './reset': ['webcomponents/drawer/drawer.js', 'webcomponents/login/page.js', 'webcomponents/settings/settings.js', 'webcomponents/icon/icon.js', 'webcomponents/css/animation.js', 'webcomponents/verified/verified.js']
 };
 
 function localImports(file: string): string[] {
