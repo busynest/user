@@ -27,7 +27,6 @@ import { deepActive, focusable } from './keys.js';
 import { accountTitle } from '../form/letters.js';
 import { noticeStyle } from '../form/css/notice.js';
 import { onVerificationNotice, verificationNotice } from '../form/notice.js';
-import { verifiedMark, verifiedStyle } from '../form/verified.js';
 import '../settings/input/verify.js';
 
 import '../form/login.js';
@@ -673,7 +672,6 @@ export class UserDrawer extends connect(store)(LitElement) {
     listStyle,
     tapStyle,
     noticeStyle,
-    verifiedStyle,
     css`
     /* Required - this drawer's roll only. The clip hangs from the tag and grows down. */
     .drawer-clip {
@@ -709,7 +707,22 @@ export class UserDrawer extends connect(store)(LitElement) {
       align-items:            center;
       justify-content:        center;
       gap:                    8px;
+      flex-wrap:              nowrap;
+      min-width:              0;
+    }
+
+    .who {
+      display:                inline-flex;
+      align-items:            center;
+      justify-content:        center;
+      gap:                    8px;
       flex-wrap:              wrap;
+      min-width:              0;
+      overflow-wrap:          anywhere;
+    }
+
+    .exit > h2 email-verify {
+      flex:                   0 0 auto;
     }
 
     .close:focus-visible,
@@ -789,7 +802,7 @@ export class UserDrawer extends connect(store)(LitElement) {
         <div></div>
         <h2 id="pwa-drawer-title" part="title">
           <span class="who">${ this.sheetSigned === false ? this.signup === this.subscribe ? `Login` : `Subscribe` : accountTitle(this.name, this.email) }</span>
-          ${this.sheetSigned ? this.verified ? verifiedMark : html`<span class="unverified" part="unverified">Not verified</span>` : ''}
+          ${this.sheetSigned ? html`<email-verify icon exportparts="verified, unverified, submit: verify-submit, status: verify-status"></email-verify>` : ''}
         </h2>
         <button class="close" part="close" type="button" aria-label="Close">${close}</button>
       </div>
@@ -850,8 +863,6 @@ export class UserDrawer extends connect(store)(LitElement) {
           ${this.sheetSigned && this.notice && !this.verified ? html`
             <p class="notice" part="notice" role="status" aria-live="polite">Check your inbox for the verification email. You can still sign in.</p>
           ` : ''}
-
-          ${this.sheetSigned ? html`<email-verify exportparts="notice: verify-notice, status: verify-status, submit: verify-submit, verified: email-verified, unverified"></email-verify>` : ''}
 
           <button class="leave" part="logout" type="button" aria-label="Log out">Log out</button>
           

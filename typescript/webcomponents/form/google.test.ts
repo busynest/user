@@ -144,7 +144,11 @@ describe('Continue with Google button', () => {
     const drawer = document.createElement('user-drawer') as HTMLElement & { updateComplete: Promise<unknown> };
     document.body.append(drawer);
     await drawer.updateComplete;
-    expect(drawer.shadowRoot!.querySelector('[part="verified"]')).toBeTruthy();
+    const nested = drawer.shadowRoot!.querySelector('h2 email-verify') as HTMLElement & { updateComplete: Promise<unknown> };
+    expect(nested).toBeTruthy();
+    await nested.updateComplete;
+    expect(nested.shadowRoot!.querySelector('[part="verified"]')).toBeTruthy();
+    expect(drawer.shadowRoot!.querySelector('.setLog email-verify')).toBeNull();
     expect(drawer.shadowRoot!.textContent).not.toContain('Not verified');
   });
 
